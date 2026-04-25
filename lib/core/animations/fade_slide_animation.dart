@@ -29,19 +29,25 @@ class _FadeSlideAnimationState extends State<FadeSlideAnimation>
     super.initState();
 
     _controller = AnimationController(
-      duration: widget.duration,
       vsync: this,
+      duration: widget.duration,
     );
 
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+    _fadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOut,
     );
 
-    _slideAnimation = Tween<Offset>(begin: widget.beginOffset, end: Offset.zero).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+    _slideAnimation = Tween<Offset>(
+      begin: widget.beginOffset,
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOut,
+      ),
     );
 
-    // Wait for the delay then start the animation
     Future.delayed(widget.delay, () {
       if (mounted) {
         _controller.forward();
@@ -65,4 +71,4 @@ class _FadeSlideAnimationState extends State<FadeSlideAnimation>
       ),
     );
   }
-}
+} 
